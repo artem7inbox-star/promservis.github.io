@@ -923,10 +923,18 @@ async function handleSubmit(e) {
   btn.textContent = 'Відправляємо...';
   btn.disabled = true;
 
+  const nameVal = f.name.value.trim();
+  const phoneVal = f.phone.value.trim();
+  if (!nameVal || !phoneVal) {
+    btn.textContent = 'Надіслати заявку →';
+    btn.disabled = false;
+    return;
+  }
+
   try {
     await sendToTelegram({
-      name:    f.name.value,
-      phone:   f.phone.value,
+      name:    nameVal,
+      phone:   phoneVal,
       brand:   f.brand ? f.brand.value : '',
       service: f.service ? f.service.value : '',
       desc:    f.desc ? f.desc.value : '',
